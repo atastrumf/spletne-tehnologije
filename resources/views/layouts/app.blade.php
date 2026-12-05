@@ -4,13 +4,46 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Knjižnica')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css">
+    <style>
+        /* Glava v barvi ozadja logotipa (#1f2a44), da se logotip zlije z njo. */
+        .site-header {
+            background: #1f2a44;
+            margin-bottom: 2rem;
+        }
+        .site-header nav a {
+            color: #f5f0e6;
+        }
+        .site-header nav a:hover {
+            color: #d4af64;
+        }
+        /* Logotip ima okoli sebe veliko praznega prostora; okvir ga obreže. */
+        .site-logo {
+            display: block;
+            width: 244px;
+            height: 66px;
+            overflow: hidden;
+            padding: 0;
+        }
+        .site-logo img {
+            height: 190px;
+            width: auto;
+            max-width: none;
+            margin: -64px 0 0 -72px;
+        }
+    </style>
 </head>
 <body>
-    <header class="container">
-        <nav>
+    <header class="site-header">
+        <nav class="container">
             <ul>
-                <li><strong>Knjižnica</strong></li>
+                <li>
+                    <a href="{{ route('books.index') }}" class="site-logo">
+                        <img src="{{ asset('images/logo.png') }}" alt="Knjižnica Alma Mater">
+                    </a>
+                </li>
             </ul>
             <ul>
                 <li><a href="{{ route('books.index') }}">Knjige</a></li>
