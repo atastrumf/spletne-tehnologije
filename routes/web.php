@@ -23,3 +23,14 @@ Route::get('/info', [PageController::class, 'info']);
 use App\Http\Controllers\AuthorController;
 
 Route::resource('authors', AuthorController::class);
+
+use App\Http\Controllers\BookController;
+
+Route::redirect('/', '/books');
+
+Route::get('/o-nas', [PageController::class, 'about']);
+Route::get('/pozdrav/{ime}', [PageController::class, 'greet']);
+Route::get('/info', [PageController::class, 'info']);
+
+Route::resource('authors', AuthorController::class);
+Route::resource('books', BookController::class);
