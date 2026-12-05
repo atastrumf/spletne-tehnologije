@@ -28,5 +28,10 @@
 
         @yield('content')
     </main>
+
+    <footer class="container">
+        <hr>
+        <small>&copy; {{ date('Y') }} Knjižnica</small>
+    </footer>
 </body>
 </html>
