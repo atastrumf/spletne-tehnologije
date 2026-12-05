@@ -26,6 +26,18 @@
         h2 {
             font-size: 2rem;
         }
+        /* Glave stolpcev, po katerih lahko razvrščamo. */
+        .sort-link {
+            color: inherit;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .sort-link:hover {
+            text-decoration: underline;
+        }
+        .sort-link span {
+            font-size: 0.7em;
+        }
         /* Ikone stanja (npr. »Na voljo« v seznamu knjig). */
         .status-icon {
             vertical-align: middle;

@@ -33,12 +33,28 @@
     <table>
         <thead>
             <tr>
-                <th>Naslov</th>
-                <th>Avtor</th>
-                <th>Jezik</th>
-                <th>Strani</th>
-                <th>Izvodi</th>
-                <th>Na voljo</th>
+                @foreach ([
+                    'title' => 'Naslov',
+                    'author' => 'Avtor',
+                    'language' => 'Jezik',
+                    'pages' => 'Strani',
+                    'copies' => 'Izvodi',
+                    'is_available' => 'Na voljo',
+                ] as $column => $label)
+                    @php
+                        $active = $sort === $column;
+                        $next = $active && $direction === 'asc' ? 'desc' : 'asc';
+                    @endphp
+                    <th @if ($active) aria-sort="{{ $direction === 'asc' ? 'ascending' : 'descending' }}" @endif>
+                        <a href="{{ route('books.index', array_merge(request()->except('page'), ['sort' => $column, 'direction' => $next])) }}"
+                           class="sort-link">
+                            {{ $label }}
+                            @if ($active)
+                                <span aria-hidden="true">{{ $direction === 'asc' ? '▲' : '▼' }}</span>
+                            @endif
+                        </a>
+                    </th>
+                @endforeach
                 <th></th>
             </tr>
         </thead>
