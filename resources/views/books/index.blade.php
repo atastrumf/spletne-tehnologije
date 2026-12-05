@@ -56,7 +56,19 @@
                     <td>{{ $languages[$book->language] ?? $book->language }}</td>
                     <td>{{ $book->pages }}</td>
                     <td>{{ $book->copies }}</td>
-                    <td>{{ $book->is_available ? 'da' : 'ne' }}</td>
+                    <td>
+                        @if ($book->is_available)
+                            <svg class="status-icon status-yes" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Na voljo">
+                                <title>Na voljo</title>
+                                <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        @else
+                            <svg class="status-icon status-no" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Ni na voljo">
+                                <title>Ni na voljo</title>
+                                <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        @endif
+                    </td>
                     <td><a href="{{ route('books.edit', $book) }}">Uredi</a></td>
                 </tr>
             @empty

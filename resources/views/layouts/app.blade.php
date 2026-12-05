@@ -26,6 +26,16 @@
         h2 {
             font-size: 2rem;
         }
+        /* Ikone stanja (npr. »Na voljo« v seznamu knjig). */
+        .status-icon {
+            vertical-align: middle;
+        }
+        .status-yes {
+            color: #2e8b57;
+        }
+        .status-no {
+            color: #c0392b;
+        }
         /* Kot napis »KNJIŽNICA« v logotipu: velike razprte črke. */
         .site-header nav ul:last-child a {
             font-size: 0.8rem;
