@@ -6,8 +6,34 @@
     <title>@yield('title', 'Knjižnica')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css">
     <style>
+        /* Pisave usklajene z logotipom: Cormorant Garamond za naslove, Inter za besedilo. */
+        :root {
+            --pico-font-family: "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            font-weight: 600;
+            letter-spacing: 0;
+        }
+        h1 {
+            font-size: 2.6rem;
+        }
+        h2 {
+            font-size: 2rem;
+        }
+        /* Kot napis »KNJIŽNICA« v logotipu: velike razprte črke. */
+        .site-header nav ul:last-child a {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
         /* Glava v barvi ozadja logotipa (#1f2a44), da se logotip zlije z njo. */
         .site-header {
             background: #1f2a44;
