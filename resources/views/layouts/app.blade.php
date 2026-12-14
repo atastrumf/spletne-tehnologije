@@ -67,6 +67,11 @@
         .site-header nav a:hover {
             color: #d4af64;
         }
+        /* Ime avtorja poleg logotipa. */
+        .site-author {
+            color: #d4af64;
+            font-size: 0.85rem;
+        }
         /* Logotip ima okoli sebe veliko praznega prostora; okvir ga obreže. */
         .site-logo {
             display: block;
@@ -92,6 +97,7 @@
                         <img src="{{ asset('images/logo.png') }}" alt="Knjižnica Alma Mater">
                     </a>
                 </li>
+                <li class="site-author">Nejc Maleš</li>
             </ul>
             <ul>
                 <li><a href="{{ route('books.index') }}">Knjige</a></li>
